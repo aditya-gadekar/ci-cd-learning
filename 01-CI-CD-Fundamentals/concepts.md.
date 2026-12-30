@@ -1,1 +1,47 @@
+# CI/CD Core Concepts
 
+## The problem CI/CD solves
+Without automation, developers work apart for weeks, merge at the end and hit many conflicts ("integration hell"). Builds are done by hand on one laptop, testing happens late and releases are risky because each one carries many changes. CI/CD makes changes **small, frequent and automatically verified**.
+
+## Continuous Integration (CI)
+Developers merge into a shared branch often (at least daily). Every push triggers an automated build and test run.
+
+Rules of good CI:
+1. One source repository holds everything needed to build.
+2. The build is a single command, for example `mvn verify`.
+3. The build tests itself.
+4. A broken main branch is fixed before new work starts.
+5. Feedback is fast, ideally within about 10 minutes.
+
+## Continuous Delivery vs Continuous Deployment
+| | Continuous Delivery | Continuous Deployment |
+|---|---|---|
+| Build and test | Automatic | Automatic |
+| Release to production | Manual approval | Automatic |
+| Typical need | Controlled release windows | Strong tests and monitoring |
+
+In both, the software is always in a releasable state.
+
+## CI/CD and DevOps
+DevOps is a culture where development and operations share responsibility for software. CI/CD is one of the practices that makes it work.
+
+## Key terms
+- **Pipeline:** ordered automated steps from commit to release.
+- **Stage:** a logical group of steps, such as Build or Test.
+- **Artifact:** the output of a build, such as a JAR or Docker image.
+- **Runner / agent:** the machine that executes the work.
+- **Trigger:** the event that starts a pipeline.
+- **Environment:** where the app runs (dev, staging, production).
+
+## Measuring delivery (DORA metrics)
+- **Deployment frequency:** how often you release.
+- **Lead time for changes:** commit to production.
+- **Change failure rate:** share of deployments that cause problems.
+- **Time to restore:** how quickly you recover from a failed deployment.
+
+The first two measure speed and the last two stability. Good teams improve both.
+
+## Check yourself
+1. Why are small changes less risky than large ones?
+2. What is the one difference between delivery and deployment?
+3. Is a team doing CI if branches are merged once a month, even with a build server?
