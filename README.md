@@ -1,2 +1,2 @@
 # ci-cd-learning
-My practice of ci-cd
+Hands-on learning of CI/CD, Jenkins, GitHub Actions, Docker and AWS deployment.
